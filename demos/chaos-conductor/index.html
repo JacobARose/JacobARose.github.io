@@ -15,10 +15,20 @@
     <link rel="apple-touch-icon" href="./icon-192.png" />
     <meta name="theme-color" content="#111111">
     <title>Chaos Conductor</title>
-    <script type="module" crossorigin src="/demos/chaos-conductor/assets/index-DZmZ6EYy.js"></script>
-    <link rel="stylesheet" crossorigin href="/demos/chaos-conductor/assets/index-BE8s8bYJ.css">
-  <link rel="manifest" href="/demos/chaos-conductor/manifest.webmanifest"><script id="vite-plugin-pwa:inline-sw">if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/demos/chaos-conductor/sw.js', { scope: '/demos/chaos-conductor/' })})}</script></head>
+    <script type="module" crossorigin src="/demos/chaos-conductor/assets/index-CPMtI0Jk.js"></script>
+    <link rel="stylesheet" crossorigin href="/demos/chaos-conductor/assets/index-DI9PMh4f.css">
+  <link rel="manifest" href="/demos/chaos-conductor/manifest.webmanifest"></head>
   <body style="margin:0; overflow:hidden;">
     <div id="app"></div>
+    <!-- Notes any press or key press from the first moment, even before the app has loaded:
+         a page that was used is never reloaded by an update on its own. -->
+    <script>
+      (function () {
+        var mark = function () { window.__ccInteracted = true; };
+        ["pointerdown", "touchstart", "mousedown", "keydown"].forEach(function (type) {
+          window.addEventListener(type, mark, { capture: true, passive: true, once: true });
+        });
+      })();
+    </script>
   </body>
 </html>
