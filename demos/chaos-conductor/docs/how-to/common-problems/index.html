@@ -155,26 +155,26 @@
 <p>Samples you load are saved in your browser, so a pad should still play after a reload. Work down the list until it does.</p>
 <ol role="list" class="sl-steps">
 <li>
-<p><strong>Check for the storage message.</strong> If you saw “Your browser is out of storage space, so this sample was not saved. It plays until you reload.”, the sample wasn’t saved. Free some space, open the pad’s editor and <strong>LOAD</strong> the file again.</p>
+<p><strong>Check for the storage message.</strong> If you saw “Your browser is out of storage space, so this sample was not saved. It plays until you reload.”, the sample wasn’t saved. Free some space, open the pad’s editor and load the file again with <strong>Load ▾</strong>.</p>
 </li>
 <li>
-<p><strong>Check whether site data was cleared.</strong> Clearing the site’s data, or using a private window, deletes saved samples. <strong>LOAD</strong> the file again.</p>
+<p><strong>Check whether site data was cleared.</strong> Clearing the site’s data, or using a private window, deletes saved samples. Load the file again with <strong>Load ▾</strong>.</p>
 </li>
 <li>
 <p><strong>Check the kit’s source.</strong> An old <code dir="auto">.json</code> kit file only refers to samples saved in the browser that made it. To move a kit with its samples, use <strong>Export kit file…</strong> and <strong>Import kit file…</strong> in the kit bar’s <strong>⋯</strong> menu.</p>
 </li>
 </ol>
 <div class="sl-heading-wrapper level-h2"><h2 id="a-sample-file-wont-load">A sample file won’t load</h2><a class="sl-anchor-link" href="#a-sample-file-wont-load"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “A sample file won’t load”</span></a></div>
-<p>You tapped <strong>LOAD</strong> in a pad’s editor, and the file is greyed out in the picker, or a message says it couldn’t be loaded. Work down the list until it loads.</p>
+<p>You tapped <strong>Load ▾</strong> in a pad’s editor, and the file is greyed out in the picker, or a message says it couldn’t be loaded. Work down the list until it loads.</p>
 <ol role="list" class="sl-steps">
 <li>
-<p><strong>Tap Any file….</strong> The picker for <strong>LOAD</strong> filters files by type, and the iOS picker can grey out an MP3 or M4A file it should offer. <strong>Any file…</strong>, under <strong>LOAD</strong>, opens the picker with no filter, so nothing is greyed out.</p>
+<p><strong>Choose Any file.</strong> <strong>Audio file</strong>, in the <strong>Load ▾</strong> menu, filters files by type, and the iOS picker can grey out an MP3 or M4A file it should offer. <strong>Any file</strong> opens the picker with no filter, so nothing is greyed out.</p>
 </li>
 <li>
-<p><strong>Read the message.</strong> It names the file, its type and the reason, for example <code dir="auto">Couldn't load "loop.m4a" (audio/mp4): this browser can't decode M4A.</code> “This browser can’t decode” means the browser has no decoder for that format. Convert the file to WAV or MP3, which play in every browser the app supports.</p>
+<p><strong>Read the message.</strong> It names the file, its type and the reason, for example <code dir="auto">Couldn't load "loop.m4a" (audio/mp4): this browser can't decode M4A.</code> “This browser can’t decode” means the browser has no decoder for that format. Convert the file to WAV or MP3, which play in every browser the app supports. CAF files play in Safari only.</p>
 </li>
 <li>
-<p><strong>Check the file.</strong> “The file is empty or damaged” means the file has no audio. Copy it from its source again.</p>
+<p><strong>Check the file.</strong> “The file is empty or damaged” means the file has no audio. Copy it from its source again. If the message says the file “would need about” some number of MB “more than the” limit, the decoded audio is too big: 350 MB on an iPhone or iPad, 1 GB on other devices. Cut the file shorter, or save a WAV as mono, and load it again.</p>
 </li>
 <li>
 <p><strong>Check where the song came from.</strong> Songs you bought or streamed through the Music app are protected, and no web page can read them. Load a copy saved as a plain audio file.</p>
