@@ -132,7 +132,7 @@
 </tr>
 <tr>
 <td style="text-align: left"><strong>Shuffle</strong></td>
-<td style="text-align: left">Delays every second step. It’s a knob on each tab. See <a href="#shuffle">Shuffle</a></td>
+<td style="text-align: left">Delays every second step. It’s a knob on each tab, with a list beside it for the note value: <strong>Speed</strong>, <code dir="auto">1/16</code>, <code dir="auto">1/8</code> or <code dir="auto">1/4</code>. See <a href="#shuffle">Shuffle</a></td>
 </tr>
 <tr>
 <td style="text-align: left"><strong>Speed</strong></td>
@@ -171,8 +171,29 @@
 </tbody>
 </table>
 <div class="sl-heading-wrapper level-h2"><h2 id="shuffle">Shuffle</h2><a class="sl-anchor-link" href="#shuffle"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Shuffle”</span></a></div>
-<p>The <strong>Shuffle</strong> knob on the <strong>Synth</strong> tab and the one on the <strong>Drums</strong> tab each swing their own arpeggiator, from 0 to 100%. It delays every second step of the pair of steps at the current Speed: at <code dir="auto">1/16</code> it swings sixteenths, and at <code dir="auto">1/8</code> eighths. The scale is the sequencer’s: 0% is straight, the knob has a detent at 67%, where the readout says <code dir="auto">Triplet</code>, and 100% reads <code dir="auto">Dotted</code>.</p>
+<p>The <strong>Shuffle</strong> knob on the <strong>Synth</strong> tab and the one on the <strong>Drums</strong> tab each swing their own arpeggiator, from 0 to 100%. It delays every second note position of each pair, by the knob’s amount times half the pair’s length. The scale is the sequencer’s: 0% is straight, the knob has a detent at 67%, where the readout says <code dir="auto">Triplet</code>, and 100% reads <code dir="auto">Dotted</code>.</p>
+<p>A small list beside the knob picks the note value that swings: <strong>Speed</strong>, <code dir="auto">1/16</code>, <code dir="auto">1/8</code> or <code dir="auto">1/4</code>. Each tab has its own.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left">Note value</th>
+<th style="text-align: left">What swings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left"><strong>Speed</strong> (default)</td>
+<td style="text-align: left">The tab’s own steps, in pairs. At Speed <code dir="auto">1/16</code> it swings the sixteenths, and at <code dir="auto">1/8</code> the eighths</td>
+</tr>
+<tr>
+<td style="text-align: left"><code dir="auto">1/16</code>, <code dir="auto">1/8</code>, <code dir="auto">1/4</code></td>
+<td style="text-align: left">That note value, whatever the Speed. At Speed <code dir="auto">1/16</code> with <code dir="auto">1/8</code> picked, the off-eighths swing and the sixteenths between them move in proportion</td>
+</tr>
+</tbody>
+</table>
 <ul>
+<li><strong>Greyed values:</strong> a note value finer than the Speed is greyed in the list. Its title says “Shuffle 1/16 needs Speed 1/16 or faster”. In <code dir="auto">Time</code> mode only <strong>Speed</strong> can be picked, and the others read “Shuffle 1/16 needs the Speed mode”.</li>
+<li><strong>One rule:</strong> the arpeggiator and the step sequencer swing time the same way. See <a href="/demos/chaos-conductor/docs/reference/drums/#shuffle">Shuffle</a> for how notes finer than the note value move.</li>
 <li><strong>Separate from the sequencer:</strong> the sequencer’s <a href="/demos/chaos-conductor/docs/reference/drums/#shuffle">Shuffle</a> doesn’t change the arpeggiator, and the reverse.</li>
 <li><strong>Separate between tabs:</strong> the Drums knob never moves synth notes, and the Synth knob never moves drum hits.</li>
 <li><strong>Locked:</strong> with the <a href="#lock">lock</a> on, the delayed steps are the odd steps on the shared grid.</li>
