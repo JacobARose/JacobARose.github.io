@@ -82,15 +82,19 @@
 <p><strong>Bus</strong>: A path where several sounds are mixed together. <em>In the app:</em> the instrument bus mixes the synth, drums and input before the master level.</p>
 <p><strong>Cents</strong>: One hundredth of a semitone, for tuning between notes. <em>In the app:</em> a drum pad’s <code dir="auto">FINE</code> knob, from −50 to +50, and the pitch readout (“A2 +12c”).</p>
 <p><strong>Choke group</strong>: A set of drum pads that cut each other off, like open and closed hi-hats. <em>In the app:</em> the pad editor’s Choke setting.</p>
-<p><strong>Clipping</strong>: Distortion when a signal is too loud for the output. <em>In the app:</em> the red end of a meter, and the clip light at the end of the <strong>MST</strong> row.</p>
+<p><strong>Clip Gain</strong>: A level applied to a sample before anything else on its pad. <em>In the app:</em> <strong>CLIP GAIN</strong> and <strong>Normalize</strong> in the slicer.</p>
+<p><strong>Clipping</strong>: Distortion when a signal is too loud for the output. <em>In the app:</em> the red end of a meter, the clip light at the end of the <strong>MST</strong> row, and <strong>Clip</strong> on the slicer’s <strong>Input level</strong> meter.</p>
 <p><strong>Count-in</strong>: Clicks before recording starts, so you know when to come in. <em>In the app:</em> <code dir="auto">COUNT IN</code> in the Loop Banks header.</p>
 <p><strong>Diatonic</strong>: Using only the notes of the current scale. <em>In the app:</em> Diatonic Chords builds chords from scale steps.</p>
 <p><strong>Dry / wet</strong>: The sound without effects (dry) and with them (wet). <em>In the app:</em> the Input Mixer card, and the Mix parameter on several effects.</p>
 <p><span id="experimental"></span><strong>Experimental</strong>: A feature that works but has had less testing than the rest of the app, so it’s more likely to have problems. <em>In the app:</em> MIDI output (including MIDI CC from Y mappings and MIDI loops) and mic or line input. Report problems through <a href="/demos/chaos-conductor/docs/contact/#report-a-bug">Contact</a>.</p>
 <p><strong>Gate</strong>: How long a note sounds within its step. <em>In the app:</em> the arpeggiator’s <strong>Gate</strong> tab.</p>
+<p><strong>Glue</strong>: A compressor shared by every drum pad, which turns down the loud parts of the whole kit together. <em>In the app:</em> the <strong>GLUE</strong> knob in Drum Kits.</p>
 <p><strong>Latency</strong>: The delay between an action and hearing it. <em>In the app:</em> shown as “out” in <code dir="auto">AUDIO STATUS</code>.</p>
 <p><strong>Limiter</strong>: The last stage before the speakers: it turns down only the peaks that would go past the Ceiling. <em>In the app:</em> the <strong>LIMITER</strong> block in the Mixer.</p>
 <p><strong>Loop bank</strong>: A slot that records a loop and repeats it. <em>In the app:</em> the four banks in the Loop Banks panel.</p>
+<p><strong>Loop counter format</strong>: Whether places in a loop read as bars and beats or as seconds. <em>In the app:</em> <code dir="auto">LOOP COUNTER FORMAT</code>, and <strong>Bars</strong> and <strong>Seconds</strong> in the slicer.</p>
+<p><strong>Map to Scale</strong>: Put one sound on several pads, each at a different note of a scale. <em>In the app:</em> <strong>Map to Scale</strong> in the slicer.</p>
 <p><strong>MIDI</strong>: A standard way for music devices and apps to send notes and controls to each other. It carries no sound itself. <em>In the app:</em> <code dir="auto">OUTPUT MODE</code> → MIDI Output.</p>
 <p><strong>MIDI CC (control change)</strong>: A MIDI message that moves a knob or setting on the receiving instrument. <em>In the app:</em> the Y axis sends CC in MIDI mode.</p>
 <p><strong>Octave</strong>: The distance from one note to the next note of the same name, such as C3 to C4. <em>In the app:</em> <code dir="auto">OCTAVES RANGE</code>, 1 to 8.</p>
@@ -109,7 +113,7 @@
 <p><strong>Sixteenth note</strong>: A quarter of a beat in 4/4. <em>In the app:</em> the last number in the clock counter, and one sequencer step.</p>
 <p><strong>Slice</strong>: One part of a recording, cut so that it plays from its own pad. <em>In the app:</em> the slicer cuts a selection into up to 16 slices and puts each on a pad.</p>
 <p><strong>Slice marker</strong>: A yellow line in the slicer where one slice ends and the next begins. <em>In the app:</em> <strong>Equal</strong> and <strong>Find hits</strong> place them, and <strong>+ Marker</strong> adds one.</p>
-<p><strong>Slicer</strong>: The window that cuts one recording or file into pads. <em>In the app:</em> <strong>⋯</strong> → <strong>Slice a recording or file…</strong> in Drum Kits, and <strong>Edit</strong> in a pad’s editor.</p>
+<p><strong>Slicer</strong>: The window that cuts one recording, file or loop into pads. <em>In the app:</em> <strong>✂ Slice</strong> in Drum Kits, <strong>Slice</strong> and <strong>Edit loop</strong> in Loop Banks, and <strong>Edit</strong> in a pad’s editor.</p>
 <p><strong>Subdivision</strong>: A division of the beat or bar. <em>In the app:</em> the metronome’s <code dir="auto">METRONOME</code> rate.</p>
 <p><strong>Swing</strong>: The uneven feel Shuffle makes. In each pair of notes at the chosen Rate, the second one plays late: at 0% it plays on time; at 67% two-thirds of the way through the pair, a triplet feel; at 100% three-quarters, a dotted feel.</p>
 <p><strong>Time signature</strong>: Beats per bar over the note value of one beat, such as 4/4 or 6/8. <em>In the app:</em> the chip next to BPM.</p>
