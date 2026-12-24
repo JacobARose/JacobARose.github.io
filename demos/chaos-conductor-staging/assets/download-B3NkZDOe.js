@@ -1,0 +1,1 @@
+var e=6e4;function t(t,n){let r=URL.createObjectURL(t),i=document.createElement(`a`);i.href=r,i.download=n,i.click(),setTimeout(()=>URL.revokeObjectURL(r),e)}export{t};
