@@ -1,1 +1,0 @@
-import{G as e,m as t}from"./index-D0wYg9yx.js";import{a as n,d as r}from"./loopFiles-C1gC0oNl.js";function i(e){let i=t.windowAudio(e);return i?new Blob([...r(i,n(i.channels))],{type:`audio/wav`}):null}function a(t,n){let r=i(t);r&&e(r,`loop-${t+1}-${Math.round(n*100)/100}bpm.wav`)}export{a as saveLoopAsWav};
