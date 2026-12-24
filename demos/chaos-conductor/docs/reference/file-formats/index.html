@@ -268,6 +268,16 @@
 <td style="text-align: left">Seconds</td>
 </tr>
 <tr>
+<td style="text-align: left"><code dir="auto">reverse</code></td>
+<td style="text-align: left">boolean, optional</td>
+<td style="text-align: left"><code dir="auto">true</code> plays the pad backwards</td>
+</tr>
+<tr>
+<td style="text-align: left"><code dir="auto">clipGainDb</code></td>
+<td style="text-align: left">number, optional</td>
+<td style="text-align: left">Clip Gain, −12 to 24 dB, default 0</td>
+</tr>
+<tr>
 <td style="text-align: left"><code dir="auto">chokeGroup</code></td>
 <td style="text-align: left">number, optional</td>
 <td style="text-align: left">1 to 8. Pads sharing a group cut each other off</td>
@@ -283,7 +293,7 @@
 <div class="sl-heading-wrapper level-h3"><h3 id="kit-file-with-samples">Kit file with samples</h3><a class="sl-anchor-link" href="#kit-file-with-samples"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Kit file with samples”</span></a></div>
 <p><strong>Export kit file…</strong> in the kit bar’s <strong>⋯</strong> menu writes a <code dir="auto">.cckit.zip</code> file, and <strong>Import kit file…</strong> reads one. It is a zip archive with <code dir="auto">kit.json</code>, which holds the kit in the format above and, when <code dir="auto">Include sequence</code> is on, the sequence, its loop window (<code dir="auto">region</code>, a <code dir="auto">start</code> and a <code dir="auto">length</code>) and Shuffle. <code dir="auto">patterns.json</code>, <code dir="auto">{ "version": 1, "slots": [...] }</code>, holds the kit’s 16 pattern slots, and is written when any slot is filled. A file without it, such as one made before v2.79.2, still imports, and its kit starts with empty slots. An <code dir="auto">audio/</code> folder holds each sample you loaded, named by its hash. Samples that ship with the app stay as paths.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="session-file">Session file</h2><a class="sl-anchor-link" href="#session-file"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Session file”</span></a></div>
-<p><strong>Export session…</strong> in Settings → Session writes a <code dir="auto">.ccsession.zip</code> file named by the date, such as <code dir="auto">conductor-2026-12-21.ccsession.zip</code>. <strong>Import session…</strong> reads one. It’s a zip archive. The steps are in <a href="/demos/chaos-conductor/docs/how-to/presets-kits-sharing/#save-everything-in-a-session-file">Save everything in a session file</a>.</p>
+<p><strong>Export session…</strong> in Settings → Session writes a <code dir="auto">.ccsession.zip</code> file. <strong>Import session…</strong> reads one. The dialog’s <strong>File name</strong> field starts as <code dir="auto">conductor</code>, the kit’s name, the date and the time, such as <code dir="auto">conductor-VHS-Beats-Kit-A-2026-12-22-1435</code>. A blank kit has no name in it, and a field left empty uses that same form. <code dir="auto">.ccsession.zip</code> is added, characters a file name can’t hold become <code dir="auto">-</code>, and a name is cut at 80 characters. It’s a zip archive. The steps are in <a href="/demos/chaos-conductor/docs/how-to/presets-kits-sharing/#save-everything-in-a-session-file">Save everything in a session file</a>.</p>
 <table>
 <thead>
 <tr>
@@ -349,7 +359,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Not in the file:</strong> device settings. They are the frame rate, whether you’ve seen the tour or the options hint, the note about when the page last updated itself, and the note about an unfinished start.</p>
+<p><strong>Not in the file:</strong> device settings. They are the frame rate, the slicer’s <strong>Input gain</strong> and <strong>Count-in</strong>, whether you’ve seen the tour or the options hint, the note about when the page last updated itself, and the note about an unfinished start.</p>
 <p><strong>Size:</strong> a session over 4 GB is refused: “This session is over 4 GB, which is more than one file can hold. Leave out Drums or Loops, or export them one at a time.”</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="session-messages">Session messages</h3><a class="sl-anchor-link" href="#session-messages"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Session messages”</span></a></div>
 <table>

@@ -192,10 +192,13 @@
 </li>
 <li>
 <p>In the “Export session” dialog, leave on the groups you want: <strong>Layout &#x26; appearance</strong>, <strong>Synth &#x26; arpeggiator</strong>, <strong>Effects</strong>, <strong>Drums</strong>, <strong>Loops</strong> and <strong>Tempo &#x26; metronome</strong>. <strong>Drums</strong> and <strong>Loops</strong> show what they hold, such as “2 kits of yours, 5 saved samples”, and the dialog shows about how big the file will be.</p>
-<p><img src="/demos/chaos-conductor/docs/_astro/session-export.CMVrMH8-_Z1JdAu1.webp" alt="The Export session dialog with a checkbox for each group, the file size and the Export button." loading="lazy" decoding="async" width="420" height="406"></p>
+<p><img src="/demos/chaos-conductor/docs/_astro/session-export.FtM_1jvi_Z1CfnJI.webp" alt="The Export session dialog with a checkbox for each group, the file size and the Export button." loading="lazy" decoding="async" width="420" height="508"></p>
 </li>
 <li>
-<p>Tap <strong>Export</strong>. A bar shows “Writing the file…”. Then the dialog reads “Saved as conductor-2026-12-21.ccsession.zip”, with the file’s size.</p>
+<p>Optional: change <strong>File name</strong>. It starts as <code dir="auto">conductor</code>, the kit’s name, the date and the time, such as <code dir="auto">conductor-VHS-Beats-Kit-A-2026-12-22-1435</code>.</p>
+</li>
+<li>
+<p>Tap <strong>Export</strong>. A bar shows “Writing the file…”. Then the dialog reads “Saved as” and the file’s name, ending in <code dir="auto">.ccsession.zip</code>, with its size.</p>
 </li>
 </ol>
 <p>If the file didn’t arrive, tap <strong>Save again</strong>. A bank that’s still recording isn’t in the file, and the dialog says so.</p>
@@ -218,7 +221,7 @@
 <p>The app updates at once, with no reload.</p>
 <aside aria-label="Caution" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg aria-hidden="true" class="starlight-aside__icon astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"/></svg>Caution</p><div class="starlight-aside__content"><p>Each group you check replaces what you have now, your own kits and presets included. An import can’t be undone, so use <strong>Export what I have now first</strong> if you might want your current setup back.</p></div></aside>
 <p>If <strong>Drums</strong> is checked and the kit on the pads has unsaved changes, the app asks about them first, as it does when you pick another kit. A file is checked completely before anything changes: if it’s damaged, from a newer version or too big for this device, a message says why and nothing is touched. The messages are in <a href="/demos/chaos-conductor/docs/reference/file-formats/#session-messages">Session messages</a>.</p>
-<p><strong>Device settings</strong> aren’t in a session file: the frame rate, whether you’ve seen the tour, and notes the app keeps for this device. See <a href="/demos/chaos-conductor/docs/reference/file-formats/#session-file">Session file</a> for what each group holds.</p>
+<p><strong>Device settings</strong> aren’t in a session file: the frame rate, the slicer’s <strong>Input gain</strong> and <strong>Count-in</strong>, whether you’ve seen the tour, and notes the app keeps for this device. See <a href="/demos/chaos-conductor/docs/reference/file-formats/#session-file">Session file</a> for what each group holds.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="back-up-everything">Back up everything</h3><a class="sl-anchor-link" href="#back-up-everything"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Back up everything”</span></a></div>
 <p>A session file backs up everything at once. You can also copy things one at a time. Presets, kits, your panel layout and appearance settings are stored in your browser for this site. Clearing the browser’s site data, or using a private window, loses them. Before you do either, export a session, or:</p>
 <ol role="list" class="sl-steps">
