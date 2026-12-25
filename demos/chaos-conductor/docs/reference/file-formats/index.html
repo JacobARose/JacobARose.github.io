@@ -287,6 +287,11 @@
 <td style="text-align: left">string, optional</td>
 <td style="text-align: left"><code dir="auto">"trigger"</code> (default) or <code dir="auto">"gate"</code>. See <a href="/demos/chaos-conductor/docs/reference/drums/#playback-mode">Playback Mode</a></td>
 </tr>
+<tr>
+<td style="text-align: left"><code dir="auto">mapped</code></td>
+<td style="text-align: left">object, optional</td>
+<td style="text-align: left">Set on pads made by Map to Scale, so they can be <a href="/demos/chaos-conductor/docs/reference/drums/#remap-to-another-key-or-scale">remapped</a>: the sample’s note, the octaves, the pad’s place among the notes, the key, the scale, and <code dir="auto">silent</code> when the scale has no note for it</td>
+</tr>
 </tbody>
 </table>
 <aside aria-label="Caution" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg aria-hidden="true" class="starlight-aside__icon astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"/></svg>Caution</p><div class="starlight-aside__content"><p>A sample loaded from your device is saved in the browser. A <code dir="auto">.json</code> kit refers to it, so it works only in that browser. A kit file with its samples is the <code dir="auto">.cckit.zip</code> format below.</p></div></aside>
@@ -316,7 +321,7 @@
 </tr>
 <tr>
 <td style="text-align: left"><code dir="auto">loops/bank-1.wav</code> to <code dir="auto">bank-4.wav</code>, and <code dir="auto">bank-N.json</code></td>
-<td style="text-align: left">Each loop bank: its audio as a WAV, and its timing and window</td>
+<td style="text-align: left">Each loop bank: its audio as a WAV, and its timing, window and Gain</td>
 </tr>
 <tr>
 <td style="text-align: left"><code dir="auto">loops/take.wav</code> and <code dir="auto">take.json</code></td>
