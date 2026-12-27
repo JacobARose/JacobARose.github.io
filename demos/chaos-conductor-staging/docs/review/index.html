@@ -1,0 +1,100 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Guide changes</title>
+<style>
+  body { margin: 0; display: grid; grid-template-columns: minmax(200px, 300px) 1fr; height: 100vh; height: 100dvh; font: 14px/1.35 system-ui, sans-serif; background: #111; color: #eee; }
+  nav { display: flex; flex-direction: column; min-height: 0; }
+  div { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px; }
+  button { min-height: 36px; padding: 0 12px; font: inherit; }
+  #state { width: 100%; opacity: 0.8; }
+  ol { margin: 0; padding: 0 8px 8px 32px; overflow: auto; }
+  a { display: block; padding: 6px 8px; border-radius: 6px; color: inherit; text-decoration: none; }
+  a span { display: block; opacity: 0.7; }
+  a[aria-current] { background: #234; }
+  @media (max-width: 700px) { body { grid-template-columns: 1fr; grid-template-rows: minmax(0, 32vh) 1fr; } }
+  iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+</style>
+<nav>
+  <div><button id="previous">Previous</button><button id="next">Next</button><output id="at"></output><button id="change" disabled>Next change</button><output id="state"></output></div>
+  <ol>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/about/" target="page"><b>About Chaos Conductor</b><span>No dots in button names.</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/changelog/" target="page"><b>Changelog</b><span>The v2.81 entry, now with the rack, sidechain, note effects and what sounds different.</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/concepts/how-warping-works/" target="page"><b>How warping works</b><span>New page: the four modes, Auto's rule, layers, and which mode to pick.</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/concepts/no-wrong-notes/" target="page"><b>Why there are no wrong notes</b><span>Pitch Bend is turned on in MIDI Effects.</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/concepts/one-clock/" target="page"><b>One clock for everything</b><span>Loops follow their warp mode after a tempo change.</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/concepts/signal-flow/" target="page"><b>How sound flows through the app</b><span>The path of a note, the rack and what a sidechain listens to.</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/faq/" target="page"><b>FAQ</b><span>Keeping a loop's pitch now uses MODE, and no dots in names.</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/how-to/common-problems/" target="page"><b>Common problems</b><span>Pitch moving with the tempo is now the Tape mode.</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/how-to/drums/" target="page"><b>Drums</b><span>Bounce and loops onto pads, and no dots in names.</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/how-to/effects-and-mapping/" target="page"><b>Effects and mapping</b><span>New recipes: build the rack, and duck the synth under the kick.</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/how-to/loops/" target="page"><b>Loops</b><span>Layers and Undo overdub, and putting a loop on a drum pad.</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/how-to/midi-output/" target="page"><b>Sending MIDI out</b><span>Wording for delays.</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/how-to/playing/" target="page"><b>Playing the XY pad and synth</b><span>New recipes: chords by height, and arpeggiating whole chords.</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/how-to/presets-kits-sharing/" target="page"><b>Presets, kits and sharing</b><span>No dots in button names.</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/how-to/slicing/" target="page"><b>Slicing a recording</b><span>No dots in button names.</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/how-to/warping/" target="page"><b>Warping</b><span>Choosing a mode, Stretch audio, and Bounce in place of Freeze.</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/" target="page"><b>Chaos Conductor Guide</b><span>What's new now describes v2.81, the rack and sidechain included.</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/reference/arpeggiator/" target="page"><b>Arpeggiator</b><span>Play: Notes and Chords, with a picture.</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/reference/audio-effects/" target="page"><b>Audio effects</b><span>Rewritten for the rack: adding and naming effects, Undo, the Compressor and Sidechain.</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/reference/drums/" target="page"><b>Drum kits and sequencer</b><span>Warp modes, Move marker and Stretch audio, Bounce, loops dragged onto pads.</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/reference/envelope/" target="page"><b>Envelope</b><span>What a new session lists, and removing an effect removes its targets.</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/reference/file-formats/" target="page"><b>File formats</b><span>New preset fields, older presets and v2.80.2, layer files and warp modes.</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/reference/glossary/" target="page"><b>Glossary</b><span>Bounce, Layer, Warp mode, Rack and Sidechain added; Freeze removed.</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/reference/interface/" target="page"><b>Interface map</b><span>The app icon's version box.</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/reference/loop-banks/" target="page"><b>Loop banks</b><span>Layers, Mode, To a pad, Bounce to a pad and dragging, with a picture.</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/reference/midi-effects/" target="page"><b>MIDI effects</b><span>Octaver, Vibrato and Pitch Bend moved here, with the path of a note and new pictures.</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/reference/settings/" target="page"><b>Settings panel</b><span>The rack is remembered, and touches Visual Performance can't show.</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/reference/shortcuts/" target="page"><b>Keyboard shortcuts</b><span>Ctrl+Z covers the rack too.</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/reference/tempo-clock/" target="page"><b>Tempo, clock and metronome</b><span>The wheel at the screen's edge and how sounds follow the BPM.</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/reference/xy-pad/" target="page"><b>XY pad</b><span>Chords on Y with a picture, and what the pad does before audio starts.</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/tutorials/live-input/" target="page"><b>Play through your own sound</b><span>Delay and Reverb are added to the rack.</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/tutorials/live-set/" target="page"><b>Perform a live set</b><span>No description yet</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/tutorials/performance-patch/" target="page"><b>Design a performance patch</b><span>Effects are added to the rack, and the picture is new.</span></a></li>
+<li><a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/tutorials/shape-the-sound/" target="page"><b>Shape the sound</b><span>Effects are added with + Add effect.</span></a></li>
+  </ol>
+</nav>
+<iframe name="page" title="The guide page"></iframe>
+<script src="marks.js"></script>
+<script>
+  const links = [...document.querySelectorAll('ol a')];
+  let at = 0;
+  function show(n) {
+    if (!links.length) return;
+    at = (n + links.length) % links.length;
+    links.forEach((a, i) => (i === at ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+    document.querySelector('iframe').src = links[at].href;
+    links[at].scrollIntoView({ block: 'nearest' });
+    document.getElementById('at').textContent = (at + 1) + ' of ' + links.length;
+  }
+  const frame = document.querySelector('iframe'), change = document.getElementById('change'), state = document.getElementById('state');
+  let marks = [], now = -1;
+  /** Only where both guides are on this host: a page opened from a file can't read them. */
+  frame.addEventListener('load', async () => {
+    marks = []; now = -1; change.disabled = true;
+    let page = null;
+    try { page = frame.contentDocument; } catch {}
+    if (!page?.body || location.protocol === 'file:') { state.innerHTML = 'Changes are marked on <a href="https://jacobarose.com/demos/chaos-conductor-staging/docs/review/">the published copy of this page</a>.'; return; }
+    const reply = await fetch(frame.contentWindow.location.pathname.replace('/chaos-conductor-staging/', '/chaos-conductor/'), { cache: 'no-cache' }).catch(() => null);
+    if (page !== frame.contentDocument) return;
+    if (reply?.status === 404) { state.textContent = 'This page is new.'; return; }
+    if (!reply?.ok) { state.textContent = 'The published page could not be read, so nothing is marked.'; return; }
+    marks = guideMarks.mark(page, new DOMParser().parseFromString(await reply.text(), 'text/html'));
+    change.disabled = !marks.length;
+    state.textContent = marks.length ? marks.length + (marks.length === 1 ? ' change' : ' changes') + '. Green is new, orange is changed.' : 'No change in the text or the pictures.';
+  });
+  change.addEventListener('click', () => {
+    marks[now]?.classList.remove('cc-now');
+    now = (now + 1) % marks.length;
+    marks[now].classList.add('cc-now');
+    for (let box = marks[now].closest('details:not(.cc-was)'); box; box = box.parentElement.closest('details')) box.open = true;
+    marks[now].scrollIntoView({ block: 'center' });
+    state.textContent = 'Change ' + (now + 1) + ' of ' + marks.length;
+  });
+  links.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); show(i); }));
+  document.getElementById('previous').addEventListener('click', () => show(at - 1));
+  document.getElementById('next').addEventListener('click', () => show(at + 1));
+  addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); });
+  show(0);
+</script>
