@@ -1,7 +1,6 @@
 /**
- * Marks what changed on a guide page (v2.81, P2). The review page loads this beside itself: it reads the
- * staging page in its pane and the published one, which are on one host, compares them part by part, and
- * outlines the new and changed parts. A removed part shows as a folded strip where it was.
+ * Compares two builds of a guide page part by part (v2.81, P2). The review page loads this beside
+ * changes.js, which shows what differs.
  */
 (function (root) {
   /** How alike two texts are, by the words they share: 0 to 1. */
@@ -59,42 +58,5 @@
     return [copy.textContent.replace(/\s+/g, ' ').trim(), ...pictures].filter(Boolean).join(' ');
   }
 
-  const STYLE = `
-    .cc-mark { outline: 3px solid #22c55e; outline-offset: 4px; border-radius: 4px; scroll-margin: 40vh 0; }
-    .cc-mark.changed { outline-color: #f59e0b; }
-    .cc-now { box-shadow: 0 0 0 8px rgba(56, 189, 248, 0.45); }
-    details.cc-was { margin: 6px 0; padding: 4px 10px; border-left: 4px solid #ef4444; background: rgba(239, 68, 68, 0.12); font-size: 0.9em; scroll-margin: 40vh 0; }
-    details.cc-was summary { cursor: pointer; }`;
-
-  /** Marks `page` against `published` (null for a page that is new). Returns the marked elements in order. */
-  function mark(page, published) {
-    const parts = partsOf(page);
-    const style = page.createElement('style');
-    style.textContent = STYLE;
-    page.head.append(style);
-    if (!published) return [];
-    const marked = [];
-    const strip = (text, label, next) => {
-      const box = page.createElement('details');
-      box.className = 'cc-was';
-      const head = page.createElement('summary');
-      head.textContent = label;
-      box.append(head, text);
-      // A list or a table takes no strip among its rows: it goes in front of the whole.
-      const host = next?.closest('table, ul, ol, dl') ?? next;
-      if (host) host.before(box);
-      else (parts.at(-1)?.closest('table, ul, ol, dl') ?? parts.at(-1) ?? page.body).after(box);
-      return box;
-    };
-    for (const { kind, at, was } of compare(partsOf(published).map(textOf), parts.map(textOf))) {
-      if (kind === 'same') continue;
-      if (kind === 'removed') { marked.push(strip(was, 'Removed', parts[at])); continue; }
-      parts[at].classList.add('cc-mark', kind);
-      if (kind === 'changed' && was) parts[at].title = `Before: ${was}`;
-      marked.push(parts[at]);
-    }
-    return marked;
-  }
-
-  root.guideMarks = { compare, mark };
+  root.guideMarks = { likeness, compare, partsOf, textOf };
 })(globalThis);
