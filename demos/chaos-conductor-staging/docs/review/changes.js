@@ -164,6 +164,9 @@
 
   /* ---------- what a part looks like here ---------- */
 
+  /** The start of every address in one guide, staged or published. */
+  const GUIDE = /^.*?\/docs\//;
+
   function clean(el, base, doc) {
     const copy = doc.importNode(el, true);
     if (copy.matches('li')) for (const list of copy.querySelectorAll('ul, ol')) list.remove();
@@ -176,6 +179,7 @@
       }
       if (e.hasAttribute('srcset')) e.setAttribute('srcset', e.getAttribute('srcset').split(',').map((s) => { const [u, ...rest] = s.trim().split(/\s+/); return [new URL(u, base).href, ...rest].join(' '); }).join(', '));
       if (e.tagName === 'A') { e.setAttribute('target', '_blank'); e.setAttribute('rel', 'noopener'); }
+      if (e.tagName === 'A' && e.href?.startsWith(GUIDE.exec(base)?.[0] ?? '\n')) e.dataset.guide = '';
       if (e.tagName === 'IMG') e.setAttribute('loading', 'eager');
     }
     return copy;
@@ -238,6 +242,7 @@
   /* ---------- the page ---------- */
 
   const STORE = 'cc-guide-review';
+  const THEME = 'cc-guide-review-theme';
   const SECTIONS = { large: 'New and large', changed: 'Changed', small: 'Small' };
 
   function readAnswers(store) {
@@ -276,6 +281,8 @@
     const save = () => { try { store.setItem(STORE, JSON.stringify(answers)); } catch {} };
     const done = (p) => Boolean(answers[p.key]?.ok || answers[p.key]?.note?.trim());
     const cards = new Map();
+    /** Each change's line in the list at the side. */
+    const entries = new Map();
 
     const progress = el('output', { id: 'progress' });
     const update = () => {
@@ -285,6 +292,7 @@
         card.classList.toggle('ok', Boolean(answer.ok));
         card.classList.toggle('noted', Boolean(answer.note?.trim()));
         card.querySelector('.ok-button').setAttribute('aria-pressed', String(Boolean(answer.ok)));
+        entries.get(p)?.classList.toggle('done', done(p));
       }
     };
     const answer = (p, change) => {
@@ -340,7 +348,7 @@
       note.addEventListener('input', () => answer(p, { note: note.value }));
 
       const node = el('article', { class: `change ${p.weight}`, id: `change-${p.number}`, tabindex: '-1' },
-        el('header', {}, el('b', {}, `#${p.number}`), el('span', { class: 'where' }, p.heading && p.heading !== p.title ? `${p.title} › ${p.heading}` : p.title), el('a', { href: p.url, target: '_blank', rel: 'noopener' }, 'Open the page')),
+        el('header', {}, el('b', {}, `#${p.number}`), el('span', { class: 'where' }, p.heading && p.heading !== p.title ? `${p.title} › ${p.heading}` : p.title), el('a', { href: p.url, target: '_blank', rel: 'noopener', 'data-guide': '' }, 'Open the page')),
         ...(p.weight === 'large' && p.description ? [el('p', { class: 'why' }, p.description)] : []),
         el('nav', { 'aria-label': 'Unfold above' }, arrow(-1, false), arrow(-1, true)),
         above, passage, below,
@@ -384,14 +392,17 @@
       const open = all.filter((a) => !done(passages.find((p) => cards.get(p) === a)));
       if (!open.length) { progress.textContent = 'All checked'; return; }
       const current = all.indexOf(into.querySelector('article.current'));
-      const target = open.find((a) => all.indexOf(a) > current) ?? open[0];
+      goTo(open.find((a) => all.indexOf(a) > current) ?? open[0]);
+    }, { id: 'next' });
+
+    function goTo(target) {
       const folded = target.closest('details');
       if (folded) folded.open = true;
-      for (const a of all) a.classList.remove('current', 'glow');
+      for (const a of into.querySelectorAll('article.change')) a.classList.remove('current', 'glow');
       void target.offsetWidth; // so the glow starts again
       target.classList.add('current', 'glow');
       target.scrollIntoView?.({ block: 'start' });
-    }, { id: 'next' });
+    }
 
     const allSmall = button('All small ones OK', () => {
       for (const p of passages) if (p.weight === 'small' && !answers[p.key]?.note) answers[p.key] = { ok: true };
@@ -403,10 +414,54 @@
       ? [el('section', { class: 'moved' }, el('h2', {}, 'Moved, not changed'), el('ul', {}, ...moves.map((m) => el('li', {}, `${m.parts} ${m.parts === 1 ? 'part' : 'parts'} from ${m.from} to ${m.to}`))))]
       : [];
 
+    // The list at the side: every change under its page. A wide window shows it, a narrow one has a button.
+    const list = el('nav', { class: 'list', 'aria-label': 'Changes by page' }, el('h2', {}, 'Changes by page'));
+    for (const page of [...new Set(passages.map((p) => p.title))]) {
+      list.append(el('h3', {}, page), el('ul', {}, ...passages.filter((p) => p.title === page).map((p) => {
+        const entry = button('', () => { into.classList.remove('list-open'); goTo(cards.get(p)); });
+        entry.append(el('b', {}, `#${p.number}`), ` ${p.heading && p.heading !== p.title ? p.heading : 'Top of the page'}`);
+        entries.set(p, entry);
+        return el('li', {}, entry);
+      })));
+    }
+    const listButton = button('List', () => into.classList.toggle('list-open'), { id: 'list-button' });
+
+    // A page of the guide opens beside the changes, in this window.
+    const frameEl = el('iframe', { title: 'Page of the guide' });
+    const pageName = el('span', {});
+    const closePage = () => { into.classList.remove('page-open'); frameEl.removeAttribute('src'); };
+    const pane = el('aside', { class: 'page', 'aria-label': 'Page of the guide' }, el('div', { class: 'page-bar' }, pageName, button('Close', closePage, { id: 'close-page' })), frameEl);
+    into.addEventListener('click', (e) => {
+      const link = e.target.closest?.('a[data-guide]');
+      if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      pageName.textContent = link.closest('article')?.querySelector('.where')?.textContent ?? '';
+      const reader = link.closest('article');
+      const top = reader?.getBoundingClientRect().top ?? 0;
+      frameEl.setAttribute('src', link.href);
+      into.classList.add('page-open');
+      // The column is narrower now: the change stays where it was.
+      if (reader) win.scrollBy?.(0, reader.getBoundingClientRect().top - top);
+    });
+
+    const dark = win.matchMedia?.('(prefers-color-scheme: dark)').matches;
+    let theme = store.getItem(THEME) ?? (dark ? 'dark' : 'light');
+    const look = button('', () => { theme = theme === 'dark' ? 'light' : 'dark'; try { store.setItem(THEME, theme); } catch {} paint(); }, { id: 'theme' });
+    const paint = () => { doc.documentElement.dataset.theme = theme; look.textContent = theme === 'dark' ? 'Light' : 'Dark'; look.title = `Switch to ${theme === 'dark' ? 'light' : 'dark'}`; };
+    paint();
+
+    into.classList.add('review');
     into.replaceChildren(
-      el('div', { class: 'bar' }, el('b', {}, 'Guide changes'), progress, next, allSmall, copy),
+      el('div', { class: 'bar' }, listButton, el('b', {}, 'Guide changes'), progress, next, allSmall, copy, look),
+      list,
+      pane,
       el('main', {}, copied, ...(passages.length ? sections : [el('p', {}, 'Nothing differs from the published guide.')]), ...moved));
     update();
+    // What is fixed under the bar starts where it ends, however many rows it takes.
+    const bar = into.querySelector('.bar');
+    const follow = () => into.style.setProperty('--bar', `${bar.offsetHeight}px`);
+    follow();
+    win.addEventListener?.('resize', follow);
   }
 
   /* ---------- reading the two guides ---------- */
