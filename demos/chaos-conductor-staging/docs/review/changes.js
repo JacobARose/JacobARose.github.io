@@ -243,14 +243,19 @@
 
   const STORE = 'cc-guide-review';
   const THEME = 'cc-guide-review-theme';
+  const SORT = 'cc-guide-review-sort';
   const SECTIONS = { large: 'New and large', changed: 'Changed', small: 'Small' };
 
   function readAnswers(store) {
     try { return JSON.parse(store.getItem(STORE)) ?? {}; } catch { return {}; }
   }
 
-  /** How many blocks further an arrow goes: one, or up to the heading. Returns the new edge. */
-  function reach(parts, edge, direction, toHeading) {
+  /** What "more" unfolds at once. */
+  const MORE = 6;
+
+  /** How many blocks further a button goes: `by` of them, or up to the heading. Returns the new edge. */
+  function reach(parts, edge, direction, toHeading, by = 1) {
+    if (by > 1) return Math.max(0, Math.min(parts.length, edge + direction * by));
     if (direction < 0) {
       if (edge <= 0) return 0;
       let at = edge - 1;
@@ -342,6 +347,15 @@
         return b;
       };
 
+      const more = (direction) => {
+        const spent = () => (direction < 0 ? from <= 0 : to >= p.parts.length);
+        const label = `${MORE} more ${direction < 0 ? 'above' : 'below'}`;
+        const b = button(label, () => unfold(() => { if (direction < 0) from = reach(p.parts, from, -1, false, MORE); else to = reach(p.parts, to, 1, false, MORE); }), { class: 'more' });
+        b.disabled = spent();
+        controls.push({ b, spent });
+        return b;
+      };
+
       const note = el('textarea', { rows: '3', 'aria-label': `Note on change ${p.number}`, placeholder: 'What is wrong with it?' });
       note.value = answers[p.key]?.note ?? '';
       note.hidden = !note.value;
@@ -350,9 +364,9 @@
       const node = el('article', { class: `change ${p.weight}`, id: `change-${p.number}`, tabindex: '-1' },
         el('header', {}, el('b', {}, `#${p.number}`), el('span', { class: 'where' }, p.heading && p.heading !== p.title ? `${p.title} › ${p.heading}` : p.title), el('a', { href: p.url, target: '_blank', rel: 'noopener', 'data-guide': '' }, 'Open the page')),
         ...(p.weight === 'large' && p.description ? [el('p', { class: 'why' }, p.description)] : []),
-        el('nav', { 'aria-label': 'Unfold above' }, arrow(-1, false), arrow(-1, true)),
+        el('nav', { 'aria-label': 'Unfold above' }, arrow(-1, false), more(-1), arrow(-1, true)),
         above, passage, below,
-        el('nav', { 'aria-label': 'Unfold below' }, arrow(1, false), arrow(1, true), fold),
+        el('nav', { 'aria-label': 'Unfold below' }, arrow(1, false), more(1), arrow(1, true), fold),
         el('footer', {},
           button('OK', () => answer(p, { ok: !answers[p.key]?.ok }), { class: 'ok-button' }),
           button('Note', () => { note.hidden = !note.hidden; if (!note.hidden) note.focus(); }),
@@ -414,16 +428,30 @@
       ? [el('section', { class: 'moved' }, el('h2', {}, 'Moved, not changed'), el('ul', {}, ...moves.map((m) => el('li', {}, `${m.parts} ${m.parts === 1 ? 'part' : 'parts'} from ${m.from} to ${m.to}`))))]
       : [];
 
-    // The list at the side: every change under its page. A wide window shows it, a narrow one has a button.
-    const list = el('nav', { class: 'list', 'aria-label': 'Changes by page' }, el('h2', {}, 'Changes by page'));
-    for (const page of [...new Set(passages.map((p) => p.title))]) {
-      list.append(el('h3', {}, page), el('ul', {}, ...passages.filter((p) => p.title === page).map((p) => {
+    // The list at the side: every change, under its page or by how much there is to read. A wide window
+    // shows it, a narrow one has a button.
+    let sorted = store.getItem(SORT) === 'weight' ? 'weight' : 'page';
+    const groups = el('div', {});
+    const sorts = [['page', 'By page'], ['weight', 'Largest first']].map(([id, label]) => {
+      const b = button(label, () => { sorted = id; try { store.setItem(SORT, id); } catch {} fillList(); update(); });
+      b.dataset.sort = id;
+      return b;
+    });
+    const list = el('nav', { class: 'list', 'aria-label': 'List of changes' }, el('h2', {}, 'Changes'), el('div', { class: 'sorts', role: 'group', 'aria-label': 'Order' }, ...sorts), groups);
+    function fillList() {
+      for (const b of sorts) b.setAttribute('aria-pressed', String(b.dataset.sort === sorted));
+      const heads = sorted === 'page'
+        ? [...new Set(passages.map((p) => p.title))].map((page) => [page, passages.filter((p) => p.title === page)])
+        : ORDER.map((weight) => [SECTIONS[weight], passages.filter((p) => p.weight === weight)]).filter(([, all]) => all.length);
+      groups.replaceChildren(...heads.flatMap(([head, all]) => [el('h3', {}, head), el('ul', {}, ...all.map((p) => {
         const entry = button('', () => { into.classList.remove('list-open'); goTo(cards.get(p)); });
-        entry.append(el('b', {}, `#${p.number}`), ` ${p.heading && p.heading !== p.title ? p.heading : 'Top of the page'}`);
+        const own = p.heading && p.heading !== p.title ? p.heading : 'Top of the page';
+        entry.append(el('b', {}, `#${p.number}`), ` ${sorted === 'page' ? own : `${p.title}: ${own}`}`);
         entries.set(p, entry);
         return el('li', {}, entry);
-      })));
+      }))]));
     }
+    fillList();
     const listButton = button('List', () => into.classList.toggle('list-open'), { id: 'list-button' });
 
     // A page of the guide opens beside the changes, in this window.
